@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>FastSewa Facilities - Service Enquiry</title>
+  <style>
+    @page { size: A4; margin: 10mm 8mm; }
+    * { box-sizing: border-box; font-family: system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+    body { margin: 0; padding: 0; background: #f5f7fb; color: #111827; font-size: 13px; }
+    .wrapper { width: 100%; margin: 0 auto; padding: 10px; }
+    .card {
+      background: #ffffff;
+      border-radius: 10px;
+      border: 1px solid #e5e7f0;
+      box-shadow: 0 4px 12px rgba(15,23,42,0.06);
+      padding: 16px 18px;
+    }
+    .header {
+      display:flex; justify-content:space-between; align-items:flex-start;
+      border-bottom:1px solid #e5e7f0; padding-bottom:10px; margin-bottom:10px;
+    }
+    .brand { font-weight:800; font-size:20px; color:#1d4ed8; }
+    .brand span { color:#f97316; }
+    .tagline { font-size:11px; color:#6b7280; margin-top:2px; }
+    .meta { text-align:right; font-size:11px; color:#4b5563; }
+    .meta div { margin-bottom:2px; }
+    .badge {
+      display:inline-block; padding:2px 8px; border-radius:999px;
+      font-size:10px; font-weight:600; color:#065f46; background:#d1fae5;
+      border:1px solid #10b981; margin-top:4px;
+    }
+    .section-title { font-size:13px; font-weight:600; color:#111827; margin:8px 0 6px; }
+    .grid { display:flex; width:100%; margin-bottom:8px; }
+    .col { flex:1; padding-right:10px; }
+    .col:last-child { padding-right:0; }
+    .field-label { font-size:11px; color:#6b7280; margin-bottom:2px; }
+    .field-value { font-size:12px; font-weight:500; color:#111827; margin-bottom:4px; }
+    .divider { border-top:1px dashed #e5e7eb; margin:10px 0; }
+    .note { font-size:11px; color:#374151; line-height:1.4; }
+    .bullets { margin:4px 0 0; padding-left:16px; font-size:11px; color:#4b5563; }
+    .bullets li { margin-bottom:2px; }
+    .highlight-box {
+      margin-top:6px; padding:6px 8px; border-radius:6px;
+      background:#eff6ff; border:1px solid #bfdbfe; font-size:11px; color:#1e3a8a;
+    }
+    .highlight-title { font-weight:600; margin-bottom:2px; }
+    .footer {
+      margin-top:10px; padding-top:8px; border-top:1px solid #e5e7eb;
+      font-size:10px; color:#6b7280; display:flex; justify-content:space-between;
+    }
+    .footer strong { color:#111827; }
+  </style>
+</head>
+<body>
+<div class="wrapper">
+  <div class="card">
+
+    <div class="header">
+      <div>
+        <div class="brand">Fast<span>Sewa</span> Facilities</div>
+        <div class="tagline">Support & Solutions - Service Enquiry Summary</div>
+      </div>
+      <div class="meta">
+        <div><strong>Service:</strong> {{ service_label }}</div>
+        <div><strong>Enquiry ID:</strong> FS-{{ enquiry.id }}</div>
+        <div><strong>Generated:</strong> {{ generated_at }}</div>
+        <div class="badge">Auto-generated via Chatbot</div>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="col">
+        <div class="section-title">Customer Details</div>
+        <div class="field-label">Name</div>
+        <div class="field-value">{{ customer.full_name }}</div>
+
+        <div class="field-label">Phone</div>
+        <div class="field-value">{{ customer.phone }}</div>
+
+        <div class="field-label">Location / Address</div>
+        <div class="field-value">{{ customer.address }}</div>
+      </div>
+
+      <div class="col">
+        <div class="section-title">Enquiry Summary</div>
+        <div class="field-label">Service Type</div>
+        <div class="field-value">{{ service_label }}</div>
+
+        <div class="field-label">Requirement Details</div>
+        <div class="field-value">
+          {{ enquiry.form_data.requirements }}
+        </div>
+
+        {% if enquiry.form_data.budget_range %}
+        <div class="field-label">Budget / Commercials</div>
+        <div class="field-value">{{ enquiry.form_data.budget_range }}</div>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    {% if enquiry.service_type == 'FS_MEDICAL' %}
+      <div class="section-title">Service Snapshot – Medical Services</div>
+      <div class="note">
+        Healthcare at your doorstep with emergency and routine care options, similar to the website section.<br>
+        Typical offerings include:
+        <ul class="bullets">
+          <li>Doctor home visits</li>
+          <li>Nursing care services</li>
+          <li>Medical equipment rental</li>
+          <li>Emergency response coordination</li>
+          <li>Pharmacy / medicine support</li>
+        </ul>
+      </div>
+
+    {% elif enquiry.service_type == 'FS_LAND' %}
+      <div class="section-title">Service Snapshot – Land Verification</div>
+      <div class="note">
+        Property document verification and legal due diligence, aligned with Facilities land section.
+        <ul class="bullets">
+          <li>Title deed verification</li>
+          <li>Encumbrance & liability checks</li>
+          <li>Property tax / record status</li>
+          <li>Basic legal opinion report</li>
+          <li>Site inspection inputs (where applicable)</li>
+        </ul>
+      </div>
+
+    {% elif enquiry.service_type == 'FS_REPAIR' %}
+      <div class="section-title">Service Snapshot – Repair & Maintenance</div>
+      <div class="note">
+        Comprehensive home & office repair services provided by certified technicians.
+        <ul class="bullets">
+          <li>Electrical repairs & wiring issues</li>
+          <li>Plumbing leakage / blockage repairs</li>
+          <li>Appliance installation & maintenance</li>
+          <li>Carpentry & minor civil work</li>
+          <li>Same‑day / priority support where possible</li>
+        </ul>
+      </div>
+
+    {% elif enquiry.service_type == 'FS_FINANCE' %}
+      <div class="section-title">Service Snapshot – Finance Assistant</div>
+      <div class="note">
+        Personal financial planning support as shown in the Finance Assistant card:
+        <ul class="bullets">
+          <li>Personal budget creation</li>
+          <li>EMI planning & management (including home / construction loans)</li>
+          <li>Savings strategy and goal setting</li>
+          <li>Basic investment guidance</li>
+          <li>Tax planning assistance</li>
+        </ul>
+      </div>
+
+    {% elif enquiry.service_type == 'FS_MATERIAL' %}
+      <div class="section-title">Service Snapshot – Material Suppliers</div>
+      <div class="note">
+        Construction materials supplied via verified vendors similar to the Facilities materials card:
+        <ul class="bullets">
+          <li>Cement, steel, bricks and aggregates</li>
+          <li>Electrical & plumbing materials</li>
+          <li>Sanitary ware & fixtures</li>
+          <li>Paints & finishes</li>
+          <li>Timely delivery coordination</li>
+        </ul>
+      </div>
+
+    {% elif enquiry.service_type == 'FS_LEGAL' %}
+      <div class="section-title">Service Snapshot – Legal & GST</div>
+      <div class="note">
+        Basic legal and GST solutions linked with FastSewa Facilities partners:
+        <ul class="bullets">
+          <li>Company / firm registration</li>
+          <li>GST registration & periodic filings</li>
+          <li>Document drafting and review (basic)</li>
+        </ul>
+      </div>
+
+    {% elif enquiry.service_type == 'FS_OTHER' %}
+      <div class="section-title">Service Snapshot – Other Services</div>
+      <div class="note">
+        This enquiry is for a custom requirement outside standard categories.
+        FastSewa will route it to the most relevant internal or partner team while maintaining
+        strict privacy and data security.
+      </div>
+
+    {% else %}
+      <div class="section-title">Service Snapshot</div>
+      <div class="note">
+        This enquiry has been captured through FastSewa Facilities Smart Assistant.
+        Our team will review the requirement and contact you with suitable options.
+      </div>
+    {% endif %}
+
+    <div class="highlight-box">
+      <div class="highlight-title">Next Steps</div>
+      <div>
+        • FastSewa team validates your enquiry and assigns it to the relevant service partner.<br>
+        • You may receive a call / WhatsApp / email on the contact details shared with FastSewa.<br>
+        • Final pricing and timelines will be confirmed after discussion and verification.
+      </div>
+    </div>
+
+    <div class="footer">
+      <div>
+        <strong>FastSewa Facilities Support</strong><br>
+        Email: admin@fastsewa.com<br>
+        Website: www.fastsewafacilities.com
+      </div>
+      <div>
+        This is a system generated document and does not require signature or stamp.
+      </div>
+    </div>
+
+  </div>
+</div>
+</body>
+</html>
